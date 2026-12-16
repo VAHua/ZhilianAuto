@@ -184,7 +184,7 @@ AI 聊天功能（在聊天页打开时生效）：
 
 ### LSPosed 模式
 
-1. 下载并安装 `Zhilian_Auto_v1.1.0.apk`。
+1. 下载并安装 `Zhilian_Auto_v1.1.1.apk`。
 2. 打开 LSPosed → 模块 → 启用 **智联 Auto**。
 3. 作用域勾选 **智联招聘（com.zhaopin.social）**。
 4. 强制停止智联招聘。
@@ -195,8 +195,8 @@ AI 聊天功能（在聊天页打开时生效）：
 ### Zygisk 独立模式
 
 1. 确保 Magisk / KernelSU 已启用 Zygisk。
-2. 刷入 `Zhilian_Auto_Zygisk_v1.1.0.zip`，重启手机。
-3. 安装控制端 APK `Zhilian_Auto_v1.1.0.apk`。
+2. 刷入 `Zhilian_Auto_Zygisk_v1.1.1.zip`，重启手机。
+3. 安装控制端 APK `Zhilian_Auto_v1.1.1.apk`。
 4. **在 LSPosed 中停用智联 Auto 对智联招聘的作用域**，避免重复 Hook。
 5. 强制停止智联招聘，再打开。
 
