@@ -1,43 +1,166 @@
-# 智联 Auto
+<p align="center">
+  <img src="design/zhilian.png" width="160" alt="智联 Auto">
+</p>
 
-智联招聘全自动投递与 AI 求职助手 · LSPosed / Zygisk 双模式 · Material 3 Expressive UI。
+<h1 align="center">智联 Auto</h1>
 
-这是与 BOSS Auto 同一套逻辑的智联招聘版本，保留了控制端全部功能。
+<p align="center">
+  智联招聘全自动投递与 AI 求职助手 · LSPosed / Zygisk 双模式 · Material 3 Expressive UI
+</p>
 
-- 作者：**by.酷安：苏格拉没有底寻雾启示**
-- 控制端包名：`io.github.vahuaer.zhilianhelper`
-- 源码：https://github.com/VAHua/ZhilianAuto
-- Release：https://github.com/VAHua/ZhilianAuto/releases/latest
-- Xposed 仓库：https://github.com/Xposed-Modules-Repo/io.github.vahuaer.zhilianhelper
-- 作用域：`com.zhaopin.social`（智联招聘）
-- 环境：Android 8.0+ / LSPosed（或 Xposed）或 Magisk + Zygisk / 智联招聘
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-brightgreen" alt="Platform">
+  <img src="https://img.shields.io/badge/Framework-LSPosed%20%7C%20Zygisk-8A2BE2" alt="Framework">
+  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF" alt="Kotlin">
+  <img src="https://img.shields.io/badge/UI-Material%203%20Expressive-4285F4" alt="Material 3 Expressive">
+  <img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="License">
+</p>
 
-## 功能
+---
 
-与 BOSS 版一致，完整保留：
+> 作者：**by.酷安：苏格拉没有底寻雾启示**
+> 包名：`io.github.vahuaer.zhilianhelper`
+> 仓库：https://github.com/VAHua/ZhilianAuto
+> Release：https://github.com/VAHua/ZhilianAuto/releases/latest
+> Xposed 仓库：https://github.com/Xposed-Modules-Repo/io.github.vahuaer.zhilianhelper
 
-- 岗位名称包含词 / 排除词、岗位详情包含/排除关键词
-- 地区模糊匹配、薪酬区间（支持 K / 万 / 千 / 元/月 / 元/天）
-- 招聘者活跃状态多选过滤
-- 官方经验要求、学历要求多选过滤（兼容智联常见标签：无需经验 / 应届毕业生 / 1年以下 / 初中及以下 / 中专 等）
-- 公司黑名单、历史投递去重、同公司本地缓存去重、多套求职方案
-- 自定义招呼语 / AI 生成自我介绍，首次沟通自动写入打招呼面板
-- **简历中心**：PDF / DOCX / TXT 上传、多份简历、目标岗位关键词匹配、AI 分析核心技能 / 工作经验 / 教育背景
-- **AI 设置**：DeepSeek / 硅基流动 / 火山引擎 / 阿里云百炼 / 讯飞星火 / 智谱 / Kimi / MiniMax / 百度千帆 / OpenAI / OpenRouter / 自定义接口
-- **AI 聊天处理**：结合简历 + 岗位名 + 最近 20 条聊天记录生成回复
-- **结构化判断**：继续沟通 / HR 已拒绝 / 婉拒 / 约面试 / 发简历；拒绝与婉拒只记录不回复
-- **自动发简历**：HR 提到“简历/附件”时自动点击发送简历 / 同意，并按岗位匹配多份简历
-- 投递记录与数据分析：近 7/14 天趋势、岗位分布 TOP5/TOP10、地区分布 TOP5/TOP10、状态统计
-- Material 3 Expressive 控制端 UI（仪表盘 / 配置 / 简历 / 黑名单 / 关于）
-- 悬浮控制窗、后台保活、随机延迟、运行时段、随机长休息、每日上限、官方上限提示停机
-- GitHub Release 自动检测更新
+## ✨ 项目简介
 
-## 智联招聘适配说明
+**智联 Auto** 是一个运行在 LSPosed / Zygisk 环境下的智联招聘辅助模块，与 [BOSS Auto](https://github.com/VAHua/BossAuto) 共用同一套控制端与自动化逻辑。它通过 Hook 注入智联招聘进程，自动扫描职位列表、按规则过滤岗位并自动投递 / 发起沟通，同时把扫描、投递、跳过、失败、聊天判断等状态实时回传给独立的 Material 3 Expressive 控制端 App。
+
+- **控制端 App**：Material 3 Expressive 设计，包含仪表盘、配置、简历、黑名单、关于五个页面。
+- **Hook 端**：支持 LSPosed 模块和 Zygisk 独立注入两种模式，复用同一套 `ZhilianHookEngine`。
+- **AI 能力**：内置 DeepSeek / 硅基流动 / 火山引擎 / 阿里云百炼 / 讯飞星火 / 智谱 / Kimi / MiniMax / 百度千帆 / OpenAI / OpenRouter 等常用接口与模型预设，也支持任意 OpenAI 兼容接口。
+- **双端通信**：通过 `ContentProvider` 跨进程通信，数据统一落在 Room 数据库。
+
+> ⚠️ 本项目仅用于学习 Android Hook 技术及提升个人求职投递效率，请遵守智联招聘用户协议与相关法律法规，使用风险自负。
+
+## 🚀 核心功能
+
+### 1. 精准过滤
+
+| 功能 | 说明 |
+| --- | --- |
+| 岗位名称包含词 | 名称包含任意一个词才投递，留空不限制 |
+| 岗位名称排除词 | 名称包含任意一个词直接跳过 |
+| 岗位详情排除关键词 | 进入详情页后检测正文，命中即跳过并返回 |
+| 岗位详情包含关键词 | 要求详情正文必须包含指定词（选填） |
+| 地区匹配 | 支持省份 / 城市 / 区级模糊匹配；输入省份自动匹配下辖城市 |
+| 薪酬区间 | 下限、上限双输入框，自动换算 K / 万 / 千 / 元/月 / 元/天 |
+| 招聘者活跃状态 | 在线 / 刚刚活跃 / 今日活跃 / 昨日活跃 / 3日内活跃 / 本周活跃等多选 |
+| **官方经验要求** | 经验不限 / 无需经验 / 应届生 / 应届毕业生 / 1年以下 / 1年以内 / 1-3年 / 3-5年 / 5-10年 / 10年以上 |
+| **官方学历要求** | 学历不限 / 初中及以下 / 中专中技 / 中专 / 高中 / 大专 / 本科 / 硕士 / 博士 |
+| 公司黑名单 | 手动添加，支持一键导入常见外包公司 |
+| 历史投递去重 | 自动记录已投递岗位，重复岗位不再打扰 |
+| **同公司去重** | 本地缓存已投递公司，默认同一公司只投一次，可在配置页开关 |
+
+经验 / 学历过滤会从 Adapter 数据、列表卡片和详情页标签中提取智联招聘页面展示的要求；未识别到要求标签时默认放行，避免误杀。
+
+关键词分隔符同时支持：**中文逗号 `，`、英文逗号 `,`、顿号 `、`、分号 `;` `；`、竖线 `|`、换行**。
+
+### 2. 简历中心
+
+- 支持上传 **PDF / DOCX / TXT** 简历（旧版 `.doc` 请另存为 `.docx` 或 PDF）。
+- 本地解析文件内容：PDF 使用 PDFBox Android，DOCX 直接解析 `word/document.xml`，TXT 自动识别 UTF-8 / GBK。
+- 支持保存多份简历，每份可设置：
+  - 简历名称
+  - 目标岗位关键词（例如 `测试, 自动化, 测试开发`）
+  - 是否默认简历
+- **AI 简历分析**：一键提取核心技能、工作经验、教育背景，并生成一句话竞争力总结。
+- **AI 自我介绍**：基于简历与目标岗位生成首次沟通用的个性化招呼语，可替换现有招呼语或追加到招呼语池。
+- **智能匹配多份简历**：HR 需要简历时，按岗位名称与简历目标关键词 / 名称 / 核心技能打分，自动选择最匹配的一份。
+
+### 3. AI 设置与聊天处理
+
+支持以下服务商，均使用 OpenAI 兼容的 `/chat/completions` 接口：
+
+| 服务商 | 默认 Base URL | 默认模型 | 内置模型预设 / 说明 |
+| --- | --- | --- | --- |
+| DeepSeek 官方 | `https://api.deepseek.com/v1` | `deepseek-chat` | `deepseek-chat`（V3）、`deepseek-reasoner`（R1） |
+| 硅基流动 | `https://api.siliconflow.cn/v1` | `deepseek-ai/DeepSeek-V3` | DeepSeek V3 / R1、Qwen2.5 7B / 72B、QwQ 32B、GLM-4 9B、Llama 3.3 70B |
+| 火山引擎 | `https://ark.cn-beijing.volces.com/api/v3` | `doubao-pro-32k` | 豆包 Pro / Lite / 1.5 Pro 32K、DeepSeek V3 / R1；也可填写方舟接入点 ID（`ep-...`） |
+| 阿里云百炼 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | 通义千问 Plus / Turbo / Max / Long、DeepSeek V3 / R1 |
+| 讯飞星火 | `https://spark-api-open.xf-yun.com/v1` | `generalv3.5` | 4.0Ultra、Max 32K、Pro 128K、General 3.5、Lite |
+| 智谱 AI | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` | GLM-4 Plus / Flash / Air / Long |
+| 月之暗面 Kimi | `https://api.moonshot.cn/v1` | `moonshot-v1-8k` | Kimi 8K / 32K / 128K |
+| MiniMax | `https://api.minimax.chat/v1` | `abab6.5s-chat` | abab6.5s、abab6.5、MiniMax-Text-01 |
+| 百度千帆 | `https://qianfan.baidubce.com/v2` | `ernie-4.0-turbo-8k` | 文心 4.0 Turbo / 4.0 / 3.5、DeepSeek V3 / R1 |
+| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` | GPT-4o mini、GPT-4o、GPT-4.1 mini、GPT-4.1 |
+| OpenRouter | `https://openrouter.ai/api/v1` | `deepseek/deepseek-chat` | DeepSeek、GPT-4o mini、Gemini 2.0 Flash、Claude 3.5 Sonnet |
+| 自定义 / 本地 | 自行填写 | 自行填写 | 任意兼容 OpenAI 的接口，如 OneAPI、NewAPI、Ollama |
+
+配置项：Base URL、API Key、模型名称；每个服务商都内置多个常用模型预设，可点击快速填入，也可以手动输入最新模型名或火山方舟接入点 ID；支持 **测试 AI 连接**。
+
+AI 聊天功能（在聊天页打开时生效）：
+
+- 读取聊天页最近消息（按左右位置区分“我 / HR”），并与本地 `chat_messages` 表合并，取最近 **20 条**。
+- 结合简历 + 岗位名 + 公司名 + 最近 20 条聊天记录调用 AI。
+- AI 输出结构化 JSON 判断：
+  - `continue`：继续沟通，可生成并发送个性化回复
+  - `hr_rejected`：HR 明确拒绝（不合适 / 已招满 / 岗位关闭等），**只记录不回复**
+  - `declined`：HR 婉拒（保持联系 / 以后有机会等），**只记录不回复**
+  - `interview`：约面试，记录状态并礼貌回复
+  - `send_resume`：HR 要求简历，自动发送匹配的附件简历
+- 本地规则同时识别拒绝/婉拒话术（如“不合适”“已招满”“暂不考虑”“保持联系”等），作为 AI 之外的兜底。
+- **HR 提到“简历 / 附件”** 时，自动查找并点击聊天页的「发简历 / 同意」入口，在简历选择页选择匹配简历并点击发送。
+- 发送回复时会自动找到聊天输入框写入文本并点击「发送」。
+- 首次沟通时，控制端会把自定义招呼语 / AI 生成的自我介绍写入打招呼面板后再发送。
+
+> 说明：当前 AI 聊天处理在聊天页打开时运行（例如点击沟通进入聊天页，或手动打开会话），暂未主动遍历消息列表。自动回复建议开启「完成后自动返回列表」。
+
+### 4. 自动化与防风控
+
+- **UI 自动投递 / 沟通**：自动扫描职位卡片、打开职位详情、点击「立即投递 / 立即沟通 / 聊一聊」等按钮（L2 后端直投暂未适配，会自动回退 UI 点击）。
+- **预加载列表**：先滑动到底部加载更多岗位，再回到顶部开始筛选投递。
+- **后台保活**：切后台或锁屏后继续运行，配合控制端前台服务与唤醒锁。
+- **随机延迟**：每次操作间隔在设定区间内随机抖动。
+- **运行时段**：默认 9-23 点，时段外自动暂停投递。
+- **随机长休息**：每 5-8 个岗位随机暂停 20-45 秒。
+- **每日上限**：默认 30 次，达到后自动停机；安全推荐 20-40 次。
+- **官方上限识别**：自动检测「今日沟通人数已达上限」「沟通次数已用完」等提示并停止。
+- **一键安全推荐**：配置页一键应用每日 30 次 / 4-9 秒间隔 / 9-23 点运行 / 关闭悬浮窗。
+- **悬浮控制窗**：注入智联招聘界面，可拖拽、可最小化为悬浮球，实时显示统计并一键启停。
+
+### 5. 投递数据分析
+
+- 每次投递写入 `delivery_records`，实时记录岗位、公司、薪资、地区、时间、匹配简历与状态。
+- 状态包括：已投递、已回复、已发简历、约面试、拒绝、婉拒。
+- 仪表盘新增 **投递分析** 卡片：
+  - 近 7 天投递趋势柱状图
+  - 热门岗位 TOP5
+  - 地区分布 TOP5
+  - 各状态数量汇总
+- 点击卡片可查看近 14 天趋势、岗位 TOP10、地区 TOP10。
+- 数据全部本地存储，不上传服务器。
+
+### 6. Material 3 Expressive UI
+
+- 控制端采用 Material 3 Expressive 风格重构：
+  - 大圆角 Shapes（10 / 14 / 20 / 26 / 32 dp）
+  - 加粗层级 Typography
+  - 青绿主色 + 暖橙 Tertiary 强调色
+  - 渐变 / 色调容器卡片、大号统计数字、胶囊式 FilterChip
+  - 重做仪表盘主控卡、投递分析卡、配置分组卡、简历卡
+  - 底部导航：仪表盘 / 配置 / 简历 / 黑名单 / 关于
+- 深色模式与 Material You 动态取色继续保留。
+
+### 7. 自动检测更新
+
+- 每次打开控制端自动请求 GitHub Release 最新版本：`repos/VAHua/ZhilianAuto/releases/latest`。
+- 解析 Release Tag（格式 `versionCode-versionName`）并与当前应用版本比较。
+- 结果本地缓存，6 小时内不重复自动请求。
+- 发现新版本时：
+  - 仪表盘顶部显示 **发现新版本** 横幅，可直接点击「立即更新」
+  - 关于页「版本更新」卡片显示当前版本、最新版本、更新说明
+- 「立即更新」会优先打开 Release 中的 APK 下载链接，否则打开 Release 页面；安装仍需手动确认。
+- 支持在关于页手动「检查更新」，失败时保留上次缓存并显示错误提示。
+
+## 🧭 智联招聘适配说明
 
 智联招聘 App 的页面结构与 BOSS 直聘不同，当前版本采用：
 
 - **通用视图树自动化**：扫描当前页面的文本 / 可点击节点，识别岗位卡片、职位详情页、聊天页
-- **多按钮文案兼容**：立即投递 / 投递简历 / 立即申请 / 申请职位 / 立即沟通 / 继续沟通 / 聊一聊 / 聊一聊等
+- **多按钮文案兼容**：立即投递 / 投递简历 / 立即申请 / 申请职位 / 立即沟通 / 继续沟通 / 聊一聊 / 立即开聊等
 - **聊天页兼容**：发送 / 交换电话 / 交换微信 / 发简历 / 发送简历 / 附件简历等
 - **Adapter 反射读取**：尝试从 RecyclerView Adapter 字段读取岗位信息；读不到时回退视图树
 - **L2 后端直投**：智联招聘的加好友接口尚未适配，`DirectApplyHelper` 会返回不可用并由引擎自动回退 UI 自动点击
@@ -45,59 +168,147 @@
 
 > 智联招聘不同版本 UI 可能变化，部分按钮文案和卡片识别规则需要在真机上按实际界面微调。当前版本尚未在真机验证。
 
-## 安装
+## 📱 环境要求
+
+- Android 8.0（API 26）及以上（控制端最低 API 24）
+- **LSPosed 模式**：LSPosed 或原版 Xposed
+- **Zygisk 模式**：Magisk / KernelSU + Zygisk（或 Zygisk Next / NeoZygisk）
+- 智联招聘（`com.zhaopin.social`）
+- 使用 AI 功能需要网络与对应的 API Key
+
+## 📦 安装与使用
 
 ### LSPosed 模式
 
-1. 安装 `Zhilian_Auto_v1.0.0.apk`。
-2. LSPosed 中启用「智联 Auto」并勾选作用域 **智联招聘（com.zhaopin.social）**。
-3. 强制停止智联招聘。
-4. 打开智联 Auto 配置规则并保存；按需上传简历、配置 AI。
-5. 打开智联招聘职位列表页，在悬浮窗或控制端点击开始。
+1. 下载并安装 `Zhilian_Auto_v1.0.1.apk`。
+2. 打开 LSPosed → 模块 → 启用 **智联 Auto**。
+3. 作用域勾选 **智联招聘（com.zhaopin.social）**。
+4. 强制停止智联招聘。
+5. 打开智联 Auto → 配置页填写规则 → 点击「保存并实时生效」。
+6. 按需在「简历」页上传简历、AI 分析并生成自我介绍；在「配置 → AI 设置」填写接口与 Key。
+7. 打开智联招聘，进入职位列表页，在悬浮窗点击开始。
 
 ### Zygisk 独立模式
 
-1. 刷入 `Zhilian_Auto_Zygisk_v1.0.0.zip`。
-2. 重启手机。
-3. 安装控制端 APK `Zhilian_Auto_v1.0.0.apk`。
-4. 在 LSPosed 中停用智联 Auto 对智联招聘的作用域，避免重复 Hook。
+1. 确保 Magisk / KernelSU 已启用 Zygisk。
+2. 刷入 `Zhilian_Auto_Zygisk_v1.0.1.zip`，重启手机。
+3. 安装控制端 APK `Zhilian_Auto_v1.0.1.apk`。
+4. **在 LSPosed 中停用智联 Auto 对智联招聘的作用域**，避免重复 Hook。
 5. 强制停止智联招聘，再打开。
 
-> ⚠️ 不要同时启用同一应用的 LSPosed 版和 Zygisk 版。
+> ⚠️ 不要同时启用同一应用的 LSPosed 版和 Zygisk 版，否则智联招聘会被重复 Hook。
 
-## 构建
+## 🧩 Zygisk 独立版说明
+
+- 原理：Zygisk + LSPlant + Dobby，在智联招聘进程内加载 `classes.dex` 并安装 Hook。
+- 自带精简 Xposed API 兼容层（`XposedBridge` / `XposedHelpers` / `XC_MethodHook`）。
+- 控制端 APK 仍需安装，用于配置、简历、AI 设置与数据统计。
+- 构建：`powershell -ExecutionPolicy Bypass -File tools/build_zygisk.ps1`
+- 详细说明与日志标签：[standalone/README.md](standalone/README.md)
+
+> Zygisk 版为实验性功能，尚未经过完整真机验证；Zygisk / inline hook / DEX 注入仍然可能被检测。
+
+## 🔧 构建
+
+```bash
+git clone https://github.com/VAHua/ZhilianAuto.git
+cd ZhilianAuto
+./gradlew assembleRelease
+```
+
+APK 产物路径：`app/build/outputs/apk/release/app-release.apk`
+
+Zygisk 版构建：
 
 ```powershell
-cd zhilian
-.\gradlew :app:assembleRelease
 powershell -ExecutionPolicy Bypass -File tools/build_zygisk.ps1
 ```
 
-Zygisk 首次构建需要 Android NDK `25.1.8937393` 与 CMake `3.22.1`。
+Zygisk 首次构建需要：
 
-## 安全建议
+- Android NDK `25.1.8937393`
+- CMake `3.22.1`
 
-- 设备或账号已被平台限制时，本模块无法解除限制，请通过官方渠道申诉。
-- 每日建议 20-40 次，间隔 4-9 秒，并开启随机长休息与运行时段。
-- 不需要时关闭悬浮窗；LSPosed 中配合隐藏 / DenyList / Shamiko 使用。
+其他要求：
 
-## 相关项目与作者其他作品
+- JDK：17 或 21（推荐 Android Studio 内置 JBR）
+- Android SDK：compileSdk 34
+- 若需要本地签名 Release，在项目根目录创建 `keystore.properties`：
+
+```properties
+storeFile=keystore/zhilianauto.jks
+storePassword=******
+keyAlias=zhilianauto
+keyPassword=******
+```
+
+未提供签名配置时会自动回退为 debug 签名（便于 CI 构建）。
+
+## 🏗️ 项目结构
+
+```
+app/src/main/java/io/github/vahuaer/zhilianhelper/
+├── ZhilianApplication.kt
+├── ai/                   # AI 接口配置与调用（简历分析 / 自我介绍 / 聊天判断）
+├── data/                 # Room 数据库、实体、DAO、配置仓库、简历匹配
+├── ipc/                  # ContentProvider 与 IPC 契约
+├── service/              # 控制端前台保活服务
+├── ui/                   # Material 3 Expressive 控制端（Compose）
+│   ├── MainActivity.kt
+│   ├── screens/          # 仪表盘 / 配置 / 简历 / 黑名单 / 关于
+│   └── theme/            # 色彩、形状、字体主题
+├── util/                 # 简历文件解析（PDF / DOCX / TXT）
+└── xposed/               # Hook 注入端
+    ├── HookMain.kt       # LSPosed 入口
+    ├── ZhilianHookEngine.kt # 页面状态机、AI 聊天、发简历、自动化
+    └── helper/           # 过滤 / 聊天辅助 / 悬浮窗 / IPC / 防风控
+
+standalone/               # Zygisk 独立版（native + DEX 载荷 + 精简 Xposed API）
+tools/                    # 发布、Zygisk 构建脚本
+xposed-repo/              # Xposed Modules Repo 元数据
+```
+
+## 🔗 相关项目
 
 - **BOSS 直聘版 Android 插件（BOSS Auto）**：[GitHub](https://github.com/VAHua/BossAuto) ｜ [最新 Release](https://github.com/VAHua/BossAuto/releases/latest) ｜ [Xposed 仓库](https://github.com/Xposed-Modules-Repo/io.github.vahuaer.bosshelper)
-- **浏览器脚本 · BOSS海投助手**：[Greasy Fork](https://greasyfork.org/zh-CN/scripts/611004-boss%E6%B5%B7%E6%8A%95%E5%8A%A9%E6%89%8B) ｜ [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9655)
-- **浏览器脚本 · 智联海投助手**：[Greasy Fork](https://greasyfork.org/zh-CN/scripts/611163-%E6%99%BA%E8%81%94%E6%B5%B7%E6%8A%95%E5%8A%A9%E6%89%8B) ｜ [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9670)
 
-## 支持作者
+## 🔗 友情链接
 
-如果这个项目对你有帮助，欢迎请作者喝杯咖啡。应用内「关于」页已内置微信与支付宝赞赏码。
+- **智联海投助手（浏览器脚本）**：[Greasy Fork](https://greasyfork.org/zh-CN/scripts/611163-%E6%99%BA%E8%81%94%E6%B5%B7%E6%8A%95%E5%8A%A9%E6%89%8B) ｜ [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9670)
+- **BOSS海投助手（浏览器脚本）**：[Greasy Fork](https://greasyfork.org/zh-CN/scripts/611004-boss%E6%B5%B7%E6%8A%95%E5%8A%A9%E6%89%8B) ｜ [ScriptCat](https://scriptcat.org/zh-CN/script-show-page/9655)
 
-## 开源致谢
+## ❤️ 支持作者
 
-- Xposed Framework / XposedBridge API（rovo89 及社区，Apache-2.0）
-- LSPosed / LSPlant（LSPosed Developers，GPL-3.0 / LGPL-3.0）
-- Dobby（LSPosed / jmpews，Apache-2.0）
-- AndroidX / Jetpack Compose / Material Components（Google，Apache-2.0）
-- Apache PDFBox Android（Tom Roush，Apache-2.0）
-- Room、Kotlin、Kotlin Coroutines（Google / JetBrains，Apache-2.0）
+如果这个项目对你有帮助，欢迎请作者喝杯咖啡。应用内「关于」页已内置微信与支付宝赞赏码，点击即可放大扫码。
 
-本项目以 GPL-3.0 开源。
+## 🛡️ 安全使用建议
+
+- **设备或账号已被平台限制时，本模块无法解除限制**，请通过智联招聘官方渠道申诉，不要在同一设备上反复尝试。
+- 每日投递建议控制在 **20-40 次**，不要长期跑满平台上限。
+- 操作间隔建议 **4-9 秒**，并开启「随机长休息」与「运行时段」。
+- 自定义招呼语建议准备多条，用单独一行 `---` 分隔，每次随机选择。
+- 不需要悬浮窗时建议关闭，减少智联招聘界面内的额外 View。
+- 在 LSPosed 中尽量使用隐藏 / DenyList，并配合 Shamiko、Zygisk Next 等环境。
+- 自动化操作存在账号与设备风控风险，请自行评估并遵守平台规则。
+
+## ⚠️ 免责声明
+
+1. 本模块仅用于个人学习与求职效率提升，不得用于商业用途或恶意刷量。
+2. 自动化操作可能触发智联招聘账号风控，请合理设置随机延迟与每日上限。
+3. AI 生成内容可能存在错误，发送前请自行评估；因 AI 回复产生的一切后果由使用者自行承担。
+4. 本项目与智联招聘官方无任何关联，因使用本模块产生的一切后果由使用者自行承担。
+5. 请遵守所在地区法律法规及目标应用的用户协议。
+
+## 🙏 开源致谢
+
+- **Xposed Framework / XposedBridge API** —— rovo89 及社区贡献者，Apache License 2.0。
+- **LSPosed / LSPlant** —— LSPosed Developers，GPL-3.0 / LGPL-3.0。
+- **Dobby** —— LSPosed / jmpews，Apache License 2.0。
+- **AndroidX / Jetpack Compose / Material Components** —— Google，Apache License 2.0。
+- **Apache PDFBox Android** —— Tom Roush，Apache License 2.0。
+- **Room / Kotlin / Kotlin Coroutines** —— Google / JetBrains，Apache License 2.0。
+- 图标与界面设计：作者 **苏格拉没有底寻雾启示** 原创设计。
+
+## 📄 License
+
+本项目基于 **GNU General Public License v3.0** 开源，详见 [LICENSE](LICENSE)。
