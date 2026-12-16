@@ -5,18 +5,21 @@
 <h1 align="center">智联 Auto</h1>
 
 <p align="center">
-  智联招聘全自动投递与 AI 求职助手 · LSPosed / Zygisk 双模式 · Material 3 Expressive UI
+  智联招聘全自动投递与 AI 求职助手 · LSPosed / Zygisk 双模式 · Miuix UI
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-brightgreen" alt="Platform">
   <img src="https://img.shields.io/badge/Framework-LSPosed%20%7C%20Zygisk-8A2BE2" alt="Framework">
   <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF" alt="Kotlin">
-  <img src="https://img.shields.io/badge/UI-Material%203%20Expressive-4285F4" alt="Material 3 Expressive">
+  <img src="https://img.shields.io/badge/UI-Miuix%20%28HyperOS%29-3482FF" alt="Miuix">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="License">
 </p>
 
 ---
+
+> [!CAUTION]
+> **非常重要：务必使用 HMS-OSS 或类似的隐藏模块对本模块进行隐藏，防止被智联招聘官方检测到。**
 
 > 作者：**by.酷安：苏格拉没有底寻雾启示**
 > 包名：`io.github.vahuaer.zhilianhelper`
@@ -26,9 +29,9 @@
 
 ## ✨ 项目简介
 
-**智联 Auto** 是一个运行在 LSPosed / Zygisk 环境下的智联招聘辅助模块，与 [BOSS Auto](https://github.com/VAHua/BossAuto) 共用同一套控制端与自动化逻辑。它通过 Hook 注入智联招聘进程，自动扫描职位列表、按规则过滤岗位并自动投递 / 发起沟通，同时把扫描、投递、跳过、失败、聊天判断等状态实时回传给独立的 Material 3 Expressive 控制端 App。
+**智联 Auto** 是一个运行在 LSPosed / Zygisk 环境下的智联招聘辅助模块，与 [BOSS Auto](https://github.com/VAHua/BossAuto) 共用同一套控制端与自动化逻辑。它通过 Hook 注入智联招聘进程，自动扫描职位列表、按规则过滤岗位并自动投递 / 发起沟通，同时把扫描、投递、跳过、失败、聊天判断等状态实时回传给独立的 Miuix 控制端 App。
 
-- **控制端 App**：Material 3 Expressive 设计，包含仪表盘、配置、简历、黑名单、关于五个页面。
+- **控制端 App**：Miuix（HyperOS 风格）设计，包含仪表盘、配置、简历、黑名单、关于五个页面。
 - **Hook 端**：支持 LSPosed 模块和 Zygisk 独立注入两种模式，复用同一套 `ZhilianHookEngine`。
 - **AI 能力**：内置 DeepSeek / 硅基流动 / 火山引擎 / 阿里云百炼 / 讯飞星火 / 智谱 / Kimi / MiniMax / 百度千帆 / OpenAI / OpenRouter 等常用接口与模型预设，也支持任意 OpenAI 兼容接口。
 - **双端通信**：通过 `ContentProvider` 跨进程通信，数据统一落在 Room 数据库。
@@ -134,16 +137,16 @@ AI 聊天功能（在聊天页打开时生效）：
 - 点击卡片可查看近 14 天趋势、岗位 TOP10、地区 TOP10。
 - 数据全部本地存储，不上传服务器。
 
-### 6. Material 3 Expressive UI
+### 6. Miuix（HyperOS 风格）UI
 
-- 控制端采用 Material 3 Expressive 风格重构：
-  - 大圆角 Shapes（10 / 14 / 20 / 26 / 32 dp）
-  - 加粗层级 Typography
-  - 青绿主色 + 暖橙 Tertiary 强调色
-  - 渐变 / 色调容器卡片、大号统计数字、胶囊式 FilterChip
-  - 重做仪表盘主控卡、投递分析卡、配置分组卡、简历卡
-  - 底部导航：仪表盘 / 配置 / 简历 / 黑名单 / 关于
-- 深色模式与 Material You 动态取色继续保留。
+- 控制端基于 Miuix 0.3.0 全面重构，视觉与交互对齐小米 HyperOS / MIUI 风格：
+  - 浅灰背景 + 纯白圆角卡片，层次清爽
+  - 大号标题 + 副标题页头，底部 Miuix NavigationBar 五页导航
+  - 设置项使用 SuperSwitch / SuperCheckbox / SuperArrow 行式组件
+  - 预设与筛选项改为胶囊式 Miuix Chip，弹窗改为底部 SuperDialog
+  - 重做仪表盘主控卡、统计矩阵、投递分析、配置分组卡、简历卡、黑名单分段页与关于页
+  - 蓝色主色 + 深色模式（跟随系统）
+- 构建工具链同步升级至 Kotlin 2.0.21 / Compose BOM 2024.09.03，最低支持 Android 8.0（API 26）。
 
 ### 7. 自动检测更新
 
@@ -181,7 +184,7 @@ AI 聊天功能（在聊天页打开时生效）：
 
 ### LSPosed 模式
 
-1. 下载并安装 `Zhilian_Auto_v1.0.3.apk`。
+1. 下载并安装 `Zhilian_Auto_v1.1.0.apk`。
 2. 打开 LSPosed → 模块 → 启用 **智联 Auto**。
 3. 作用域勾选 **智联招聘（com.zhaopin.social）**。
 4. 强制停止智联招聘。
@@ -192,8 +195,8 @@ AI 聊天功能（在聊天页打开时生效）：
 ### Zygisk 独立模式
 
 1. 确保 Magisk / KernelSU 已启用 Zygisk。
-2. 刷入 `Zhilian_Auto_Zygisk_v1.0.3.zip`，重启手机。
-3. 安装控制端 APK `Zhilian_Auto_v1.0.3.apk`。
+2. 刷入 `Zhilian_Auto_Zygisk_v1.1.0.zip`，重启手机。
+3. 安装控制端 APK `Zhilian_Auto_v1.1.0.apk`。
 4. **在 LSPosed 中停用智联 Auto 对智联招聘的作用域**，避免重复 Hook。
 5. 强制停止智联招聘，再打开。
 
@@ -254,7 +257,7 @@ app/src/main/java/io/github/vahuaer/zhilianhelper/
 ├── data/                 # Room 数据库、实体、DAO、配置仓库、简历匹配
 ├── ipc/                  # ContentProvider 与 IPC 契约
 ├── service/              # 控制端前台保活服务
-├── ui/                   # Material 3 Expressive 控制端（Compose）
+├── ui/                   # Miuix 控制端（Compose）
 │   ├── MainActivity.kt
 │   ├── screens/          # 仪表盘 / 配置 / 简历 / 黑名单 / 关于
 │   └── theme/            # 色彩、形状、字体主题
@@ -305,6 +308,7 @@ xposed-repo/              # Xposed Modules Repo 元数据
 - **Xposed Framework / XposedBridge API** —— rovo89 及社区贡献者，Apache License 2.0。
 - **LSPosed / LSPlant** —— LSPosed Developers，GPL-3.0 / LGPL-3.0。
 - **Dobby** —— LSPosed / jmpews，Apache License 2.0。
+- **Miuix** —— YuKongA 及贡献者，Apache License 2.0（HyperOS 风格 Compose UI 组件库）。
 - **AndroidX / Jetpack Compose / Material Components** —— Google，Apache License 2.0。
 - **Apache PDFBox Android** —— Tom Roush，Apache License 2.0。
 - **Room / Kotlin / Kotlin Coroutines** —— Google / JetBrains，Apache License 2.0。
