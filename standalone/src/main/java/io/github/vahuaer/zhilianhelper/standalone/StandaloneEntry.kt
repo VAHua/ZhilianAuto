@@ -1,6 +1,7 @@
 package io.github.vahuaer.zhilianhelper.standalone
 
 import de.robv.android.xposed.XposedBridge
+import io.github.vahuaer.zhilianhelper.xposed.HookRuntime
 import io.github.vahuaer.zhilianhelper.xposed.ZhilianHookEngine
 import io.github.vahuaer.zhilianhelper.xposed.helper.F1ListRefresher
 import io.github.vahuaer.zhilianhelper.xposed.helper.NetworkProbe
@@ -15,6 +16,6 @@ object StandaloneEntry {
         if (packageName != "com.zhaopin.social") return
         NetworkProbe.install(classLoader)
         F1ListRefresher.install(classLoader)
-        ZhilianHookEngine.initHook(classLoader, packageName)
+        ZhilianHookEngine.initHook(classLoader, packageName, HookRuntime.MODE_ZYGISK)
     }
 }

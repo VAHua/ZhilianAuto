@@ -12,7 +12,7 @@ class HookMain : IXposedHookLoadPackage {
             XposedBridge.log("智联 Auto: Successfully hooked Zhaopin package: ${lpparam.packageName}")
             NetworkProbe.install(lpparam.classLoader)
             F1ListRefresher.install(lpparam.classLoader)
-            ZhilianHookEngine.initHook(lpparam.classLoader, lpparam.packageName)
+            ZhilianHookEngine.initHook(lpparam.classLoader, lpparam.packageName, HookRuntime.MODE_LSPOSED)
         }
     }
 }
