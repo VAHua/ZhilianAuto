@@ -1,6 +1,6 @@
 id=zhilian_auto_zygisk
 name=智联 Auto Zygisk
-version=v1.1.3
-versionCode=8
+version=v1.1.4
+versionCode=9
 author=by.酷安：苏格拉没有底寻雾启示
 description=智联招聘自动投递 Zygisk 独立版（LSPlant + DEX 载荷，支持 KSU WebUI 开关）

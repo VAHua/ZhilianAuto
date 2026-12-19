@@ -60,9 +60,9 @@ fun AboutScreen(
     val versionName = remember {
         try {
             @Suppress("DEPRECATION")
-            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.1.3"
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.1.4"
         } catch (t: Throwable) {
-            "1.1.3"
+            "1.1.4"
         }
     }
     var previewLabel by remember { mutableStateOf("") }
